@@ -2,10 +2,10 @@
 #
 # Runs only on pushes to main (and manually) — pull requests never deploy.
 # Authenticates to AWS with GitHub OIDC: no long-lived access keys. The IAM
-# role is created by iac/github-oidc/main.tf.
+# role was created in the AWS console; see SECURITY.md, item 4.
 #
 # Repository configuration (Settings → Secrets and variables → Actions):
-#   secrets.AWS_DEPLOY_ROLE_ARN     ARN of the deploy role (terraform output deploy_role_arn)
+#   secrets.AWS_DEPLOY_ROLE_ARN     ARN of the github-deploy-mikesambou-site role
 #   secrets.S3_BUCKET               bucket name
 #   secrets.S3_BUCKET_REGION        bucket region
 #   vars.CF_DISTRIBUTION_ID         optional; CloudFront distribution to invalidate
