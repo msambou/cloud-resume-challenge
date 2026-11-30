@@ -6,9 +6,9 @@ How the site is hosted, what has been hardened, and what's left. The AWS resourc
 
 | # | Item | Status |
 | --- | --- | --- |
-| 1 | HTTPS via CloudFront + ACM | To do: [runbook](#1-3-https-private-bucket-and-security-headers) |
-| 2 | Private bucket (Origin Access Control) | To do: same runbook |
-| 3 | Security headers | To do: same runbook |
+| 1 | HTTPS via CloudFront + ACM | ✅ Done: apex and `www` on CloudFront, ACM cert valid to Jun 2027 (auto-renews) |
+| 2 | Private bucket (Origin Access Control) | In progress: OAC works; still to do: [step 6](#step-6-lock-the-bucket-down-only-after-step-5-works) (remove public access, disable website hosting) |
+| 3 | Security headers | ✅ Done with the managed `SecurityHeadersPolicy`; CSP not yet added (see step 2) |
 | 4 | Deploy pipeline (OIDC, no PR deploys) | ✅ Done |
 | 5 | Harden the view-counter API | To do |
 | 6 | Infrastructure as code | Deferred |
@@ -17,7 +17,7 @@ How the site is hosted, what has been hardened, and what's left. The AWS resourc
 ## Current setup
 
 - **DNS:** Route 53 hosted zone `mikesambou.com`.
-- **Hosting:** S3 bucket `mikesambou.com` (us-east-2) with static website hosting, served over **HTTP only**. A second bucket, `www.mikesambou.com`, redirects to `http://mikesambou.com/`.
+- **Hosting:** CloudFront distribution `d2l4hjb1d43im9.cloudfront.net` serves `mikesambou.com` and `www.mikesambou.com` over HTTPS from the S3 bucket `mikesambou.com` (us-east-2) via Origin Access Control. Until step 6 is done, the bucket's old S3 website address is still public, and the unused `www.mikesambou.com` redirect bucket still exists.
 - **Deploys:** `.github/workflows/main.yml` syncs `public/` to the bucket on push to `main`, using GitHub OIDC (item 4).
 - **View counter:** API Gateway (`dev` stage) + Lambda (code in another repo), called with `GET` and `PUT` from the browser.
 
@@ -35,6 +35,8 @@ Put CloudFront in front of the bucket with a free ACM certificate, then make the
 4. Wait for the status **Issued** (usually 2–10 minutes).
 
 ### Step 2: Security headers policy
+
+> **On the CloudFront Free plan**, custom response headers policies aren't available. Choose the managed **`SecurityHeadersPolicy`** on the default behavior instead (this is what's in use). It sets HSTS (`max-age=31536000`), `X-Content-Type-Options`, `X-Frame-Options: SAMEORIGIN`, `Referrer-Policy` and `X-XSS-Protection`, but no Content-Security-Policy. Add the CSP as a `<meta http-equiv="Content-Security-Policy">` tag in `index.html` instead. A meta tag can't set `frame-ancestors`, but `X-Frame-Options` covers that. The custom policy below applies only on paid plans.
 
 Go to **CloudFront → Policies → Response headers → Create response headers policy**, name it `mikesambou-security-headers`, and turn on each of these with **Origin override** ticked:
 
