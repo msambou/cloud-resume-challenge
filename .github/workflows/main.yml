@@ -1,40 +1,49 @@
-# Workflow to deploy application whenever code is pushed to branch main
-# Event
-name: Deploy Application to AWS S3 Bucket
+# Deploys public/ to the S3 bucket.
+#
+# Runs only on pushes to main (and manually) — pull requests never deploy.
+# Authenticates to AWS with GitHub OIDC: no long-lived access keys. The IAM
+# role is created by iac/github-oidc/main.tf.
+#
+# Repository configuration (Settings → Secrets and variables → Actions):
+#   secrets.AWS_DEPLOY_ROLE_ARN     ARN of the deploy role (terraform output deploy_role_arn)
+#   secrets.S3_BUCKET               bucket name
+#   secrets.S3_BUCKET_REGION        bucket region
+#   vars.CF_DISTRIBUTION_ID         optional; CloudFront distribution to invalidate
+name: Deploy site to AWS S3
 
 on:
   push:
-    branches: ["main"]
-  pull_request:
-    branches: ["main"]
-
-  # Allows you to run this workflow manually from the Actions tab
+    branches: [main]
   workflow_dispatch:
 
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
 jobs:
-  build-and-deploy:
-    runs-on: 'ubuntu-latest'
-    env:
-      AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
-      AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-
+  deploy:
+    runs-on: ubuntu-latest
+    environment: production
+    permissions:
+      contents: read
+      id-token: write # required to request the OIDC token
     steps:
-      - uses: actions/checkout@v3
-
-      # - name: Install Dependencies
-      #   run: npm install
-
-      # - name: Build
-      #   run: npm run build
-
-      - name: Deploy
-        uses: reggionick/s3-deploy@v3
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          folder: public
-          bucket: ${{ secrets.S3_BUCKET }}
-          bucket-region: ${{ secrets.S3_BUCKET_REGION }}
-          invalidation: /
-          delete-removed: true
-          no-cache: true
-          private: true
-          filesToInclude: ".*/*,*/*,**"
+          persist-credentials: false
+
+      - name: Configure AWS credentials (OIDC)
+        uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
+        with:
+          role-to-assume: ${{ secrets.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ secrets.S3_BUCKET_REGION }}
+
+      - name: Sync site to S3
+        run: aws s3 sync public/ "s3://${{ secrets.S3_BUCKET }}" --delete --cache-control "no-cache"
+
+      - name: Invalidate CloudFront cache
+        if: ${{ vars.CF_DISTRIBUTION_ID != '' }}
+        run: aws cloudfront create-invalidation --distribution-id "${{ vars.CF_DISTRIBUTION_ID }}" --paths "/*"

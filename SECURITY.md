@@ -1,11 +1,11 @@
 # Securing mikesambou.com
 
-How the site is hosted today, what's wrong with it, and what to change — in priority order. Nothing here has been applied yet; it's a checklist.
+How the site is hosted today, what's wrong with it, and what to change — in priority order. Item 4 is implemented in code (it needs a one-time setup); the rest is a checklist.
 
 ## Current setup
 
 - `iac/main.tf`: one S3 bucket with `acl = "public-read"` and static website hosting, served over **HTTP** at http://mikesambou.com.
-- `.github/workflows/main.yml`: deploys `public/` with long-lived AWS access keys stored in GitHub secrets, via a third-party action, on **every push and every pull request** to `main`.
+- `.github/workflows/main.yml`: deploys `public/` on push to `main` using GitHub OIDC (see item 4). Previously it used long-lived access keys and also deployed on every pull request.
 - View counter: API Gateway (`dev` stage) + Lambda (code lives in another repo), called with `GET` and `PUT` from the browser.
 
 ## 1. Serve over HTTPS with CloudFront (highest priority)
@@ -38,39 +38,33 @@ Attach a CloudFront **response headers policy**:
 
 The redesigned page loads no third-party scripts, fonts or CSS, so this strict CSP works as-is. Check with https://securityheaders.com after deploying.
 
-## 4. Fix the deploy pipeline
+## 4. Fix the deploy pipeline — ✅ done in code, needs one-time setup
 
-- **Stop deploying on `pull_request`.** Right now opening a PR against `main` publishes it to production. Trigger only on `push` to `main` (and `workflow_dispatch`).
-- **Replace access keys with GitHub OIDC.** Create an IAM OIDC provider for `token.actions.githubusercontent.com` and a role whose trust policy only allows `repo:msambou/cloud-resume-challenge:ref:refs/heads/main`. Then delete the IAM user's access keys and the `AWS_ACCESS_KEY_ID`/`AWS_SECRET_ACCESS_KEY` secrets.
-- **Least privilege** for that role: `s3:ListBucket` on the bucket, `s3:PutObject`/`s3:DeleteObject` on `bucket/*`, and `cloudfront:CreateInvalidation` on the distribution.
-- **Drop the third-party deploy action.** Use `aws-actions/configure-aws-credentials` (with `role-to-assume`) and plain `aws s3 sync public/ s3://BUCKET --delete`, then `aws cloudfront create-invalidation --paths "/*"`.
-- Pin actions to a commit SHA, upgrade `actions/checkout` to v4+, set `permissions: { id-token: write, contents: read }`, and add a GitHub **environment** with protection rules for production.
+`.github/workflows/main.yml` and `iac/github-oidc/main.tf` now:
 
-Sketch:
+- Deploy only on `push` to `main` and manual runs. **Pull requests no longer deploy.**
+- Authenticate with **GitHub OIDC** instead of long-lived access keys. The role trusts only `repo:msambou/cloud-resume-challenge:environment:production`.
+- Use a **least-privilege** role: `s3:ListBucket` on the bucket, `s3:PutObject`/`s3:DeleteObject` on its objects, and `cloudfront:CreateInvalidation` only if you set a distribution.
+- Replace the third-party deploy action with `aws s3 sync --delete`. The CloudFront invalidation step runs only when `CF_DISTRIBUTION_ID` is set.
+- Pin actions to commit SHAs (`actions/checkout` v7.0.1, `aws-actions/configure-aws-credentials` v6.3.1), use minimal `permissions`, and run the job in a `production` environment with no concurrent deploys.
 
-```yaml
-on:
-  push:
-    branches: [main]
-  workflow_dispatch:
+### One-time setup (in this order)
 
-permissions:
-  id-token: write
-  contents: read
+1. **Create the role:**
 
-jobs:
-  deploy:
-    runs-on: ubuntu-latest
-    environment: production
-    steps:
-      - uses: actions/checkout@<sha>
-      - uses: aws-actions/configure-aws-credentials@<sha>
-        with:
-          role-to-assume: ${{ vars.DEPLOY_ROLE_ARN }}
-          aws-region: us-east-2
-      - run: aws s3 sync public/ s3://${{ vars.S3_BUCKET }} --delete
-      - run: aws cloudfront create-invalidation --distribution-id ${{ vars.CF_DISTRIBUTION_ID }} --paths "/*"
-```
+   ```bash
+   cd iac/github-oidc && terraform init && terraform apply
+   ```
+
+   This folder only creates IAM resources and never touches the bucket. Keep the `terraform.tfstate` it writes (it's gitignored), or add a remote backend (item 6).
+
+   If your account already has a GitHub OIDC provider, pass its ARN: `-var github_oidc_provider_arn=arn:aws:iam::<account>:oidc-provider/token.actions.githubusercontent.com`.
+2. **Add the secret.** In GitHub, go to Settings → Secrets and variables → Actions and add `AWS_DEPLOY_ROLE_ARN` with the `deploy_role_arn` output. `S3_BUCKET` and `S3_BUCKET_REGION` stay as they are.
+3. **Lock the environment.** Under Settings → Environments → `production`, set deployment branches to `main` only. The environment is created automatically on the first run if it doesn't exist yet.
+4. **Test it.** Run the workflow manually (Actions → Deploy site to AWS S3 → Run workflow) and confirm it succeeds.
+5. **Remove the old keys.** Delete the `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` secrets, then deactivate and delete that IAM user's access keys in AWS.
+
+Until steps 1–2 are done, deploys will fail at "Configure AWS credentials". That failure is safe: nothing is published.
 
 ## 5. Harden the view-counter API
 
