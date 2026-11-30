@@ -1,448 +1,163 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <script src="https://tjxx0uyvij.execute-api.us-east-2.amazonaws.com/dev/view-count"></script>
-    <title>Michael Sambou Portfolio</title>
-    <!-- Meta -->
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Welcome to the official Portfolio of Michael Sambou. Software Engineer | Cloud Engineer | Cloud Native Developer | Learning Engineer | EdTech Enthusiast">
-    <meta name="author" content="Xiaoying Riley at 3rd Wave Media">
-    <link rel="shortcut icon" href="favicon.ico">
-
-    <link href='https://fonts.googleapis.com/css?family=Lato:300,400,300italic,400italic' rel='stylesheet'
-        type='text/css'>
-    <link href='https://fonts.googleapis.com/css?family=Montserrat:400,700' rel='stylesheet' type='text/css'>
-
-    <!-- FontAwesome JS -->
-    <script defer src="assets/fontawesome/js/all.js"></script>
-
-    <!-- Global CSS -->
-    <link rel="stylesheet" href="assets/plugins/bootstrap/css/bootstrap.min.css">
-
-    <!-- github calendar css -->
-    <link rel="stylesheet" href="assets/plugins/github-calendar/dist/github-calendar-responsive.css">
-    <!-- github activity css -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/octicons/2.0.2/octicons.min.css">
-    <link rel="stylesheet" href="assets/plugins/github-activity/src/github-activity.css">
-
-    <!-- Theme CSS -->
-    <link id="theme-style" rel="stylesheet" href="assets/css/styles.css">
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Michael Sambou — Platform Engineer</title>
+  <meta name="description" content="Michael Sambou — Platform Engineer in Pittsburgh, PA. 8+ years building cloud-native systems and Kubernetes platforms for AI workloads. CKA, CNPA.">
+  <meta property="og:title" content="Michael Sambou — Platform Engineer">
+  <meta property="og:description" content="Kubernetes platforms for AI workloads. CKA, CNPA. Pittsburgh, PA.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mikesambou.com/">
+  <meta property="og:image" content="https://mikesambou.com/assets/images/mike.jpg">
+  <link rel="icon" href="favicon.ico">
+  <link rel="stylesheet" href="assets/css/site.css">
 </head>
-
 <body>
-    <!-- ******HEADER****** -->
-    <header class="header">
-        <div class="container">
-            <div class="row align-items-center">
-                <div class="col">
-                    <img class="profile-image img-fluid float-start rounded-circle" src="assets/images/mike.jpg"
-                        width="150" height="150" alt="profile image" />
-                    <div class="profile-content">
-                        <h1 class="name">Michael Sambou</h1>
-                        <h2 class="desc">Software Engineer</h2>
-                        <ul class="social list-inline">
-                            <li class="list-inline-item"><a href="https://twitter.com/mikesambou"><i
-                                        class="fab fa-twitter"></i></a></li>
-                            <li class="list-inline-item"><a
-                                    href="https://www.linkedin.com/in/michael-sambou-7aa25a19b?trk=public_profile_browsemap&originalSubdomain=rw"><i
-                                        class="fab fa-linkedin-in"></i></a></li>
-                            <li class="list-inline-item"><a href="https://github.com/msambou"><i
-                                        class="fab fa-github-alt"></i></a></li>
-
-                        </ul>
-                    </div><!--//profile-->
-                </div><!--//col-->
-                <div class="col-12 col-md-auto">
-                    <div class="dark-mode-switch d-flex">
-                        <div class="form-check form-switch mx-auto mx-md-0">
-                            <input type="checkbox" class="form-check-input me-2" id="darkSwitch" checked="true" />
-                            <label class="custom-control-label" for="darkSwitch">Dark Mode</label>
-                        </div>
-                    </div><!--//dark-mode-switch-->
-
-                    <div>Profile views: <span id="view_count">0</span></div>
-
-
-
-                </div><!--//col-->
-            </div><!--//row-->
-        </div><!--//container-->
-    </header><!--//header-->
-
-    <div class="container sections-wrapper py-5">
-        <div class="row">
-            <div class="primary col-lg-8 col-12">
-                <section class="about section">
-                    <div class="section-inner shadow-sm rounded">
-                        <h2 class="heading">About me</h2>
-                        <div class="content">
-                            <p>As a software engineer with over 5 years of professional experience, I have gained expertise
-                                in developing, deploying, and maintaining production systems. My specialized skills
-                                include Cloud-Native Development, Systems Administration, and DevOps. I have a strong
-                                track record of successfully building and managing production systems that are scalable,
-                                reliable, and efficient. In my current role, I use my skills and experience to help
-                                organizations leverage the benefits of cloud-based technologies and agile development
-                                practices to create innovative solutions and drive business value.</p>
-
-                        </div><!--//content-->
-                    </div><!--//section-inner-->
-                </section><!--//section-->
-
-
-
-                <section class="experience section">
-                    <div class="section-inner shadow-sm rounded">
-                        <h2 class="heading">Experience</h2>
-                        <div class="content">
-                            <div class="item">
-                                <h3 class="title">Research Assistant - <span class="place"><a
-                                            href="http://teel.cs.cmu.edu">Technology for Effective and Efficient
-                                            Learning (TEEL) Lab, CMU SCS</a></span> <span class="year">(2021 -
-                                        Present)</span></h3>
-                                <p>Upgraded an entire code-base of a hands-on project to a latest AWS Java SDK version
-                                </p>
-                                <p> Updated portions of a write-up to guide learners in navigating various Cloud Service
-                                    Providers(AWS, Azure, and GCP) dashboards</p>
-                                <p>Built course content and auto-graders in Java, introducing learners to GitHub actions
-                                    CI/CD pipelines</p>
-                            </div><!--//item-->
-                            <div class="item">
-                                <h3 class="title">Graduate Teaching Assistant - <span class="place"><a
-                                            href="https://www.cmu.edu">Carnegie Mellon University, Africa</a></span>
-                                    <span class="year">(2021)</span></h3>
-                                <p>Designed lab work for the Advanced Database Systems course. Through these lab
-                                    exercises, students were exposed to hands-on projects</p>
-                                <p>Held Office Hours to assist students with issues related to course assignments</p>
-                                <p>Held practical lab sessions to teach students how to use various DevOps tools.</p>
-                                <p>Organized office hours to assist students debug their code and to explain certain
-                                    theoretical DevOps concepts students might have trouble with.</p>
-                            </div><!--//item-->
-
-                            <div class="item">
-                                <h3 class="title">Software Engineer - <span class="place"><a
-                                            href="https://www.rema.gov.rw">Rwanda Environment Management Authority
-                                            Kigali, Rwanda</a></span> <span class="year">(2021)</span></h3>
-                                <p>Designed and programmed a frontend application for processing licensing applications,
-                                    replacing the manual way of requesting and processing licenses and thus increased
-                                    the department’s overall work efficiency by 75%.</p>
-                            </div><!--//item-->
-                            <div class="item">
-                                <h3 class="title">Learning Support - <span class="place"><a
-                                            href="https://www.cmu.edu">Carnegie Mellon University, Pittsburgh</a></span>
-                                    <span class="year"></span></h3>
-                                <p>Responded to questions and provided assistance on Piazza for the Fall 2022 Army AICT
-                                    cohort.</p>
-                                <p>Reviewed student work and identified common errors and areas for improvement.</p>
-                                <p>Proposed instructional redesigns to address identified issues and improve student
-                                    learning.</p>
-                            </div><!--//item-->
-
-                            <div class="item">
-                                <h3 class="title">Volunteer work - <span class="place"><a
-                                            href="https://www.cmu.edu">Carnegie Mellon University</a></span> <span
-                                        class="year"></span></h3>
-                                <p>I led a team of volunteers to teach college students how to use different Microsoft
-                                    productivity tools. We held training sessions and worked with the students to help
-                                    them become proficient with the software.</p>
-                            </div><!--//item-->
-
-                        </div><!--//content-->
-                    </div><!--//section-inner-->
-                </section><!--//section-->
-
-                <section class="experience section">
-                    <div class="section-inner shadow-sm rounded">
-                        <h2 class="heading">Some Projects</h2>
-                        <div class="content">
-                            <div class="item">
-                                <h3 class="title"><span>Streamlined Licensing Process</span> <span
-                                        class="badge badge-theme">Web App</span></h3>
-                                <p class="summary">Designed and programmed a frontend application for
-                                    processing licensing applications, replacing the manual
-                                    way of requesting and processing licenses and thus
-                                    increased the department’s overall work efficiency</p>
-                            </div><!--//item-->
-                            <div class="item">
-                                <h3 class="title"><span>Cloud Computing Auto-Grader</span> <span
-                                        class="badge badge-theme">Web App</span></h3>
-                                <p class="summary">Developed and deployed various auto-graders and
-                                    authored course content for a project-based online Cloud
-                                    DevOps and Cloud Computing course</p>
-                            </div><!--//item-->
-
-                        </div><!--//content-->
-                    </div><!--//section-inner-->
-                </section><!--//section-->
-                <section class="experience section">
-                    <div class="section-inner shadow-sm rounded">
-                        <h2 class="heading">Education</h2>
-                        <div class="content">
-                            <div class="item">
-                                <h3 class="title">Carnegie Mellon University - <span class="place"><a
-                                            href="https://www.cmu.edu">Master Of Science in Information
-                                            Technology</a></span> <span class="year">(2020 - 2022)</span></h3>
-                                <p>Major: Software Engineering; Recipient of a full scholarship, funded by the
-                                    Mastercard Foundation</p>
-                            </div><!--//item-->
-                            <div class="item">
-                                <h3 class="title">University of Ghana - <span class="place"><a
-                                            href="https://www.ug.edu.gh">Bachelor Of Science in Computer
-                                            Science</a></span> <span class="year">(2014 - 2018)</span></h3>
-
-                            </div><!--//item-->
-
-
-
-                        </div><!--//content-->
-                    </div><!--//section-inner-->
-                </section><!--//section-->
-
-
-                </section>
-                <section class="github section">
-                    <div class="section-inner shadow-sm rounded">
-                        <h2 class="heading">My GitHub</h2>
-                        <p> <a href="https://github.com/Bloggify/github-calendar" target="_blank"></a>
-
-                        <div id="github-graph" class="github-graph">
-
-                        </div><!--//github-graph-->
-
-                    </div><!--//secton-inner-->
-                </section><!--//section-->
-
-            </div><!--//primary-->
-            <div class="secondary col-lg-4 col-12">
-                <aside class="info aside section">
-                    <div class="section-inner shadow-sm rounded">
-                        <h2 class="heading sr-only">Basic Information</h2>
-                        <div class="content">
-                            <ul class="list-unstyled">
-                                <li><i class="fas fa-map-marker-alt"></i><span class="sr-only">Location:</span> Accra,
-                                    Ghana</li>
-                                <li><i class="fas fa-envelope"></i><span class="sr-only">Email:</span><a
-                                        href="samboumichael@gmail.com">samboumichael@gmail.com</a></li>
-                                <li><i class="fas fa-link"></i><span class="sr-only">Website:</span><a
-                                        href="http://mikesambou.com">http://mikesambou.com</a></li>
-                                <i class="fa-solid fa-phone"></i><span class="sr-only">Phone</span>(+250) 78 668
-                                7189</a></li>
-
-                            </ul>
-                        </div><!--//content-->
-                    </div><!--//section-inner-->
-                </aside><!--//aside-->
-
-                <aside class="skills aside section">
-                    <div class="section-inner shadow-sm rounded">
-                        <h2 class="heading">Skills</h2>
-                        <div class="content">
-                            <p class="intro">
-                                Welcome to my skills section! In this section, you will find a list of the technical
-                                skills and knowledge that I have acquired throughout my career as a software engineer.
-                                My expertise covers a wide range of areas, including cloud-native development, systems
-                                administration, and DevOps. I have a proven track record of successfully applying these
-                                skills to develop, deploy, and maintain production systems for a variety of clients and
-                                organizations. I am constantly seeking to improve and expand my skillset, and I am
-                                always eager to take on new challenges and learn new technologies.</p>
-
-                            <div class="skillset">
-
-                                <div class="item">
-                                    <h2 class="level-title">Programming</h2>
-                                    <h6 class="subb">Java, Python, JavaScript, PHP</h6>
-                                </div>
-
-                                <div class="item">
-                                    <h2 class="level-title">Databases</h2>
-                                    <h6 class="subb">MySQL, PostgreSQL, Cassandra, MongoDB</h6>
-                                </div>
-
-                                <div class="item">
-                                    <h2 class="level-title">Cloud</h2>
-                                    <h6 class="subb">AWS, GCP, Azure</h6>
-                                </div>
-
-                                <div class="item">
-                                    <h2 class="level-title">Frameworks</h2>
-                                    <h6 class="subb">Django, Spring Boot, Laravel, Git, Terraform</h6>
-                                </div>
-
-
-                                <div class="item">
-                                    <h2 class="level-title">Domain Expertise</h2>
-                                    <h6 class="subb">API development, Micro-services Michael Sambou Software & Cloud
-                                        DevOps Engineer Development, Cloud DevOps, Linux Administration, Docker &
-                                        Kubernetes</h6>
-                                </div>
-
-
-                                <div class="item">
-                                    <h2 class="level-title">Teaching</h2>
-
-                                    <h6 class="subb">Coursera: Cloud Computing Concepts Part 1</h6>
-
-                                </div>
-
-                                <div class="item">
-                                    <h2 class="level-title">IBMDeveloperSkillsNetwork</h2>
-                                    <h6 class="subb"> Docker Essentials</h6>
-                                </div>
-
-
-                                <p><a class="more-link" href="https://github.com/msambou"><i
-                                            class="fas fa-external-link-alt"></i>More on GitHub</a></p>
-                            </div>
-
-                        </div><!--//content-->
-                    </div><!--//section-inner-->
-                </aside><!--//section-->
-                <aside class="skills aside section">
-                    <div class="section-inner shadow-sm rounded">
-                        <h2 class="heading">Hobbies and Interests</h2>
-                        <div class="content">
-                            <p class="intro">
-                                In my free time, I enjoy a variety of activities that help me to relax and unwind. Some
-                                of my favorite hobbies include:</p>
-
-                            <div class="skillset">
-
-
-
-                                <div class="item">
-                                    <h2 class="level-title">Running</h2>
-                                    <h6 class="subb">I enjoy keeping fit and healthy by going for regular runs, and I
-                                        participate in local races and marathons when I can.</h6>
-                                </div>
-
-                                <div class="item">
-                                    <h2 class="level-title">Travelling</h2>
-                                    <h6 class="subb">I am always looking for new and exciting places to visit, and I
-                                        love immersing myself in new cultures and trying local foods and activities.
-                                    </h6>
-                                </div>
-
-                                <div class="item">
-                                    <h2 class="level-title">Debating</h2>
-                                    <h6 class="subb">I am passionate about current events and social issues, and I enjoy
-                                        debating and discussing these topics with others. I have participated in various
-                                        debating competitions and enjoy sharing my perspective on different issues.</h6>
-                                </div>
-
-
-
-
-                            </div><!--//content-->
-                        </div><!--//section-inner-->
-                </aside><!--//section-->
-                <aside class="skills aside section">
-                    <div class="section-inner shadow-sm rounded">
-                        <h2 class="heading">Relevant courses</h2>
-                        <div class="content">
-                            <p class="intro"></p>
-
-                            <div class="skillset">
-
-                                <div class="item">
-                                    <h2 class="level-title">Cloud Computing</h2>
-                                    <h6 class="subb"></h6>
-                                </div>
-
-                                <div class="item">
-                                    <h2 class="level-title">Distributed Systems</h2>
-                                    <h6 class="subb"></h6>
-                                </div>
-
-                                <div class="item">
-                                    <h2 class="level-title">DevOps</h2>
-                                    <h6 class="subb"></h6>
-                                </div>
-
-                                <div class="item">
-                                    <h2 class="level-title">Design Patterns</h2>
-                                    <h6 class="subb"></h6>
-                                </div>
-
-                                <div class="item">
-                                    <h2 class="level-title">Intrusion Detection Systems</h2>
-                                    <h6 class="subb"></h6>
-                                </div>
-
-                                <div class="item">
-                                    <h2 class="level-title">Foundations of software engineering</h2>
-                                    <h6 class="subb"></h6>
-                                </div>
-
-                                <div class="item">
-                                    <h2 class="level-title">Databases</h2>
-                                    <h6 class="subb"></h6>
-                                </div>
-
-
-
-
-
-
-                            </div><!--//content-->
-                        </div><!--//section-inner-->
-                </aside><!--//section-->
-                
-
-
-
-
-
-                <!-- Javascript -->
-                <script type="text/javascript" src="assets/plugins/popper.min.js"></script>
-                <script type="text/javascript" src="assets/plugins/bootstrap/js/bootstrap.min.js"></script>
-                <script type="text/javascript" src="assets/plugins/vanilla-rss/dist/rss.global.min.js"></script>
-                <script type="text/javascript" src="assets/plugins/dark-mode-switch/dark-mode-switch.js"></script>
-                <!-- github calendar plugin -->
-                <script type="text/javascript"
-                    src="assets/plugins/github-calendar/dist/github-calendar.min.js"></script>
-                <!-- github activity plugin -->
-                <script type="text/javascript"
-                    src="//cdnjs.cloudflare.com/ajax/libs/mustache.js/0.7.2/mustache.min.js"></script>
-                <script type="text/javascript" src="assets/plugins/github-activity/src/github-activity.js"></script>
-                <!-- custom js -->
-                <script type="text/javascript" src="assets/js/main.js"></script>
-                <script src="https://code.jquery.com/jquery-3.6.3.min.js"
-                    integrity="sha256-pvPw+upLPUjgMXY0G+8O0xUf+/Im1MZjXxxgOcBQBXU=" crossorigin="anonymous"></script>
-                <script>$(function () {
-
-                        // Endpoint to get resume view count
-                        $.ajax({
-                            type: 'GET',
-                            url: 'https://tjxx0uyvij.execute-api.us-east-2.amazonaws.com/dev/view-count',
-                            success: function (data) {
-                                console.log('success', data);
-                                $("#view_count").html(data.view_count)
-                            }
-                        });
-
-                        // Endpoint to update resume view count
-                        $.ajax({
-                            type: 'PUT',
-                            url: 'https://tjxx0uyvij.execute-api.us-east-2.amazonaws.com/dev/view-count',
-                            success: function (data) {
-                                console.log('success', data);
-                            }
-                        });
-                    })</script>
-
-
-
+  <main>
+    <header class="hero">
+      <img class="avatar" src="assets/images/mike.jpg" width="112" height="112" alt="Michael Sambou">
+      <div>
+        <h1>Michael Sambou</h1>
+        <p class="role">Platform Engineer · AI Infrastructure</p>
+        <p class="meta">Pittsburgh, PA · 8+ years · CKA · CNPA</p>
+        <nav class="links" aria-label="Contact">
+          <a href="https://www.linkedin.com/in/mike-sambou/" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C20.6 8.65 21 11.2 21 14.5V21h-4v-5.8c0-1.4-.03-3.2-1.95-3.2-1.95 0-2.25 1.52-2.25 3.1V21H9z"/></svg>LinkedIn</a>
+          <a href="https://github.com/msambou" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>GitHub</a>
+          <a href="mailto:samboumichael@gmail.com">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.2L4 7.3V17h16V7.3zM5.2 7l6.8 4.2L18.8 7z"/></svg>Email</a>
+        </nav>
+      </div>
+    </header>
+
+    <section>
+      <h2>About</h2>
+      <p>I build and run the platforms that AI products ship on. Over 8 years I've designed cloud-native systems end to end — and today I spend most of my time operating Kubernetes clusters that serve AI workloads: LLM inference, RAG services and agentic pipelines.</p>
+      <p>My focus is the paved road for developers: CI/CD, infrastructure as code, autoscaling, observability and secure service-to-service communication.</p>
+    </section>
+
+    <section>
+      <h2>Certifications</h2>
+      <ul class="certs">
+        <li><a href="https://www.credly.com/badges/114e5c47-7e74-4e1e-8f4f-b6d9e6e9a2fd/public_url" rel="noopener"><strong>Certified Kubernetes Administrator (CKA)</strong></a><span>The Linux Foundation · 2026 · <a href="https://www.credly.com/badges/114e5c47-7e74-4e1e-8f4f-b6d9e6e9a2fd/public_url" rel="noopener">Verify on Credly</a></span></li>
+        <li><a href="https://www.credly.com/badges/0723f4c7-1d23-4962-bb93-60d2209735af/public_url" rel="noopener"><strong>Certified Cloud Native Platform Engineering Associate (CNPA)</strong></a><span>The Linux Foundation · 2026 · <a href="https://www.credly.com/badges/0723f4c7-1d23-4962-bb93-60d2209735af/public_url" rel="noopener">Verify on Credly</a></span></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Skills</h2>
+      <dl class="skills">
+        <dt>Platform</dt><dd>Kubernetes, Helm, Docker, Terraform, GitHub Actions, CI/CD</dd>
+        <dt>AI infrastructure</dt><dd>LLM serving, RAG, vector search (FAISS), agentic pipelines</dd>
+        <dt>Cloud</dt><dd>AWS, Azure (AKS)</dd>
+        <dt>Messaging</dt><dd>Kafka, Dapr, RabbitMQ, gRPC</dd>
+        <dt>Observability</dt><dd>Prometheus, structured logging, Azure App Insights</dd>
+        <dt>Languages</dt><dd>Java (Spring Boot), Python (FastAPI), JavaScript, SQL</dd>
+      </dl>
+    </section>
+
+    <section>
+      <h2>Projects</h2>
+
+      <article class="card">
+        <h3>Kubernetes Platform for AI Workloads</h3>
+        <p>Cluster platform at Carnegie Mellon running AI services and large-scale automated grading.</p>
+        <ul>
+          <li>Deploys and operates AI workloads on Kubernetes with resource tuning and autoscaling.</li>
+          <li>GitHub Actions pipelines delivering zero-downtime rollouts to the cluster.</li>
+          <li>API gateway routing, rate limiting and JWT-based service access.</li>
+        </ul>
+        <p class="tags">Kubernetes · Helm · GitHub Actions · Dapr · gRPC · Spring Boot</p>
+      </article>
+
+      <article class="card">
+        <h3>Production LLM Inference Platform</h3>
+        <p>Multi-tenant LLM inference service with secure, rate-limited API access.</p>
+        <ul>
+          <li>KrakenD gateway with JWT auth and per-tenant rate limits.</li>
+          <li>Containerized inference on Kubernetes with horizontal pod autoscaling.</li>
+          <li>Async request queuing via Dapr; Prometheus metrics for SLA tracking.</li>
+        </ul>
+        <p class="tags">Kubernetes · FastAPI · KrakenD · Dapr · Kafka · Redis · Prometheus · Terraform</p>
+      </article>
+
+      <article class="card">
+        <h3>RAG Document Analyzer</h3>
+        <p>Document ingestion and question-answering platform built on retrieval-augmented generation.</p>
+        <ul>
+          <li>Microservices for chunking, embedding generation and vector search.</li>
+          <li>Event-driven processing pipeline with Dapr; versioned OpenAPI endpoints.</li>
+          <li>Hybrid relational + vector storage with caching for low-latency queries.</li>
+        </ul>
+        <p class="tags">Python · Spring Boot · FAISS · PostgreSQL · Dapr · Docker · S3</p>
+      </article>
+
+      <article class="card">
+        <h3>Real-Time Ride Matching</h3>
+        <p>Distributed stream-processing system pairing riders with nearby drivers.</p>
+        <ul>
+          <li>Kafka topics partitioned by region for horizontal scale and ordering.</li>
+          <li>Samza jobs with windowed joins and idempotent, retry-safe matching.</li>
+          <li>Load-tested with back-pressure handling and failure recovery.</li>
+        </ul>
+        <p class="tags">Java · Kafka · Samza · MySQL · Kubernetes</p>
+      </article>
+    </section>
+
+    <section>
+      <h2>Experience</h2>
+      <ol class="timeline">
+        <li>
+          <div class="row"><strong>Learning Engineer</strong><span>2025 — Present</span></div>
+          <p class="org">Carnegie Mellon University · Pittsburgh, PA</p>
+          <ul>
+            <li>Run Java microservices on Kubernetes that assess submissions at scale.</li>
+            <li>Own CI/CD (GitHub Actions → Kubernetes), API gateway and JWT-based auth.</li>
+            <li>Event-driven workflows with Dapr pub/sub and gRPC service contracts.</li>
+          </ul>
+        </li>
+        <li>
+          <div class="row"><strong>Cloud DevOps Learning Engineer</strong><span>2022 — 2024</span></div>
+          <p class="org">Carnegie Mellon University Africa</p>
+          <ul>
+            <li>Built hands-on Cloud DevOps projects and automated, test-driven graders.</li>
+            <li>Content used by U.S. community colleges and the U.S. Army AI Technicians program.</li>
+          </ul>
+        </li>
+        <li>
+          <div class="row"><strong>Senior Software Engineer</strong><span>2022 — 2024</span></div>
+          <p class="org">Besoft</p>
+          <ul>
+            <li>Spring Boot microservices for government CRM systems; async workflows with Dapr and RabbitMQ.</li>
+            <li>Designed CI/CD pipelines that cut release cycle time by 60%.</li>
+          </ul>
+        </li>
+        <li>
+          <div class="row"><strong>Senior Software Engineer</strong><span>2020</span></div>
+          <p class="org">RentAir</p>
+          <ul>
+            <li>Containerized REST APIs deployed on AKS; monitoring and tuning for 99.9% uptime.</li>
+          </ul>
+        </li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>Education</h2>
+      <ul class="plain">
+        <li><strong>MSc Information Technology</strong> — Carnegie Mellon University <span class="muted">2020 — 2022</span></li>
+        <li><strong>BSc Computer Science</strong> — University of Ghana <span class="muted">2014 — 2018</span></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <span>© 2026 Michael Sambou</span>
+    <span id="views" hidden>Site views: <span id="view_count"></span></span>
+  </footer>
+
+  <script src="assets/js/views.js" defer></script>
 </body>
-<footer class="footer">
-    <div class="container-text-center">
-        <!--/* This template is free as long as you keep the attribution link below. Thank you for your support. :) If you'd like to use the template without the attribution, you can buy the commercial license via our website: themes.3rdwavemedia.com */-->
-        <small class="copyright">Designed with <span class="sr-only">love</span><i
-                class="fas fa-heart"></i> by <a href="https://themes.3rdwavemedia.com"
-                target="_blank">Xiaoying Riley</a> for developers</small>
-    </div><!--//container-->
-</footer><!--//footer-->
-
 </html>
